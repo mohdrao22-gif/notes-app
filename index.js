@@ -6,7 +6,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const app = express();
 app.use(express.json());
 const cors = require("cors");
-app.use(cors()); // Add this line right below app.use(express.json());
+app.use(cors({ origin: "*" })); // Allow Vercel to talk to Railway
 
 app.get("/health", (req, res) => res.json({ ok: true }));
 
