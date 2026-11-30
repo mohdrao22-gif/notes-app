@@ -1,10 +1,13 @@
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
-const serviceAccount = require("./firebase-key.json");
+
+// Read the JSON string from the environment variable
+const serviceAccount = JSON.parse(process.env.FIREBASE_KEY);
 
 initializeApp({
   credential: cert(serviceAccount)
 });
+
 async function verifyToken(req, res, next) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith("Bearer ")) {
@@ -13,8 +16,8 @@ async function verifyToken(req, res, next) {
   
   const token = header.split("Bearer ")[1];
   try {
-    const decodedToken = await admin.auth().verifyIdToken(token);
-    req.user = decodedToken; // Save the user info for the next step
+    const decodedToken = await getAuth().verifyIdToken(token);
+    req.user = decodedToken;
     next();
   } catch (error) {
     res.status(401).json({ error: "Invalid token" });
