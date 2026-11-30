@@ -16,7 +16,7 @@ export default function Notes() {
     }
     
     const token = await user.getIdToken();
-    const res = await fetch("notes-app-production-637760c6.up.railway.app", {
+    const res = await fetch("https://notes-app-production-637760c6.up.railway.app/notes", {
       headers: { Authorization: `Bearer ${token}` }
     });
     if (res.ok) setNotes(await res.json());
@@ -35,7 +35,7 @@ export default function Notes() {
     if (!user) return;
     
     const token = await user.getIdToken();
-    await fetch("notes-app-production-637760c6.up.railway.app", {
+    await fetch("https://notes-app-production-637760c6.up.railway.app/notes", {
       method: "POST",
       headers: { 
         "Content-Type": "application/json",
